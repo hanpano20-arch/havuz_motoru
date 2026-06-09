@@ -18,7 +18,7 @@ def puanlari_hesapla(df):
     # Sayıların tüm geçmişteki genel çıkma frekansları (Tüm Geçmiş Terazisi)
     toplam_cekilis = len(df)
     genel_frekans = {i: 0 for i in range(1, 91)}
-    for col in ['Sayı_1', 'Sayı_2', 'Sayı_3', 'Sayı_4', 'Sayı_5', 'Sayı_6']:
+    for col in ['sayı1', 'sayı2', 'sayı3', 'sayı4', 'sayı5', 'sayı6']:
         counts = df[col].value_counts()
         for num, count in counts.items():
             if 1 <= num <= 90:
@@ -29,7 +29,7 @@ def puanlari_hesapla(df):
     # =====================================================================
     # Son 3 haftada çıkan tüm sayıları bir çuvala atalım
     son_3_hafta_sayilari = set()
-    for col in ['Sayı_1', 'Sayı_2', 'Sayı_3', 'Sayı_4', 'Sayı_5', 'Sayı_6']:
+    for col in ['sayı1', 'sayı2', 'sayı3', 'sayı4', 'sayı5', 'sayı6']:
         son_3_hafta_sayilari.update(son_3_donem[col].tolist())
 
     # 1-10, 11-20 ... 81-90 arası onluk blokları kontrol et
@@ -54,10 +54,10 @@ def puanlari_hesapla(df):
         gecmis_puani = oran * config.YUZDE_TUM_GECMIS
 
         # 2. Yakın Dönem İstatistikleri
-        f15 = sum(son_15_donem[['Sayı_1', 'Sayı_2', 'Sayı_3', 'Sayı_4', 'Sayı_5', 'Sayı_6']].values.flatten() == i)
-        f10 = sum(son_10_donem[['Sayı_1', 'Sayı_2', 'Sayı_3', 'Sayı_4', 'Sayı_5', 'Sayı_6']].values.flatten() == i)
-        f5  = sum(son_5_donem[['Sayı_1', 'Sayı_2', 'Sayı_3', 'Sayı_4', 'Sayı_5', 'Sayı_6']].values.flatten() == i)
-        f3  = sum(son_3_donem[['Sayı_1', 'Sayı_2', 'Sayı_3', 'Sayı_4', 'Sayı_5', 'Sayı_6']].values.flatten() == i)
+        f15 = sum(son_15_donem[['sayı1', 'sayı2', 'sayı3', 'sayı4', 'sayı5', 'sayı6']].values.flatten() == i)
+        f10 = sum(son_10_donem[['sayı1', 'sayı2', 'sayı3', 'sayı4', 'sayı5', 'sayı6']].values.flatten() == i)
+        f5  = sum(son_5_donem[['sayı1', 'sayı2', 'sayı3', 'sayı4', 'sayı5', 'sayı6']].values.flatten() == i)
+        f3  = sum(son_3_donem[['sayı1', 'sayı2', 'sayı3', 'sayı4', 'sayı5', 'sayı6']].values.flatten() == i)
 
         yakin_puani = (f15 * config.CARPAN_15) + (f10 * config.CARPAN_10) + (f5 * config.CARPAN_5)
         yakin_puani = yakin_puani * config.YUZDE_SON_15_DONEM
@@ -68,7 +68,7 @@ def puanlari_hesapla(df):
         # 3. Kuraklık Çarpanı (Sayı kaç haftadır çıkmıyor?)
         kuraklik_haftasi = 0
         for idx, row in df.iterrows():
-            if i in row[['Sayı_1', 'Sayı_2', 'Sayı_3', 'Sayı_4', 'Sayı_5', 'Sayı_6']].values:
+            if i in row[['sayı1', 'sayı2', 'sayı3', 'sayı4', 'sayı5', 'sayı6']].values:
                 break
             kuraklik_haftasi += 1
         puanlar[i] += int(kuraklik_haftasi * config.CARPAN_KURAKLIK)
@@ -76,7 +76,7 @@ def puanlari_hesapla(df):
         # 4. Standart Filtreler (Gecikmeli tekrar ve Ölümcül Cezalar)
         if f5 >= 3: 
             puanlar[i] += config.CEZA_OLU_SAYI_4
-        if f5 == 1 and i in df.iloc[0][['Sayı_1', 'Sayı_2', 'Sayı_3', 'Sayı_4', 'Sayı_5', 'Sayı_6']].values:
+        if f5 == 1 and i in df.iloc[0][['sayı1', 'sayı2', 'sayı3', 'sayı4', 'sayı5', 'sayı6']].values:
             puanlar[i] += config.CEZA_CIFTE_TEKRAR
         if f15 == 2 and f5 == 0:
             puanlar[i] += config.PUAN_GECIKMELI_TEKRAR
@@ -89,7 +89,7 @@ def puanlari_hesapla(df):
             puanlar[i] += config.PUAN_KINETIK_IVME_BONUSU
 
     # 5. Komşuluk Radarı Filtresi
-    son_cekilis = df.iloc[0][['Sayı_1', 'Sayı_2', 'Sayı_3', 'Sayı_4', 'Sayı_5', 'Sayı_6']].values
+    son_cekilis = df.iloc[0][['sayı1', 'sayı2', 'sayı3', 'sayı4', 'sayı5', 'sayı6']].values
     for sayi in son_cekilis:
         if sayi - 1 >= 1: puanlar[sayi - 1] += config.PUAN_1_HALKA_KOMSU
         if sayi + 1 <= 90: puanlar[sayi + 1] += config.PUAN_1_HALKA_KOMSU

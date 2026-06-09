@@ -16,6 +16,11 @@ PUAN_BOLGE_GECISI = 10
 CEZA_OLU_SAYI_4 = -15
 CEZA_CIFTE_TEKRAR = -5
 
+# Bonus / ek filtre sabitleri
+# (puan_motoru.py içinde referans ediliyor; yoksa AttributeError üretir)
+PUAN_ONLUK_KURAKLIK_BONUSU = 10
+PUAN_KINETIK_IVME_BONUSU = 20
+
 VARSAYILAN_HAVUZ_BOYUTU = 25
 
 # 90 Sayı İçin Manuel Müdahale Odası
